@@ -1,0 +1,4 @@
+# dsh-esc-enter bundle patch: Esc 取消当前回合（opencode 式 UX）。
+- insert:
+    - id: esc-enter
+      name: dsh-esc-enter
