@@ -1,8 +1,7 @@
 {
   "name": "dsh-esc-enter",
-  "description": "opencode-style UX: press Esc to cancel the running turn (Enter-while-busy is already a DSH built-in setting).",
-  "version": "0.1.0",
-  "private": true,
+  "description": "Scoped legacy Esc and composer controls with native DSH shortcut delegation",
+  "version": "0.2.0",
   "type": "module",
   "main": "lib/index.mjs",
   "license": "MIT",
@@ -11,7 +10,8 @@
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
-    "package.json"
+    "package.json",
+    "README.zh.md"
   ],
   "exports": {
     ".": "./lib/index.mjs",
@@ -26,5 +26,13 @@
     "client": {
       "platform": "web"
     }
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "node --check lib/client.js && node --check lib/index.mjs"
+  },
+  "repository": {
+    "url": "git+https://github.com/Liangebra/dsh-esc-enter.git",
+    "type": "git"
   }
 }
