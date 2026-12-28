@@ -1,0 +1,37 @@
+name: Publish npm package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/npm-publish.yml, package.json]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm run build && npm test && npm pack --dry-run
+      - name: Publish a new version only
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          name=dsh-esc-enter
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then exit 0; fi
+          if npm view "$name" repository.url > repo.txt 2>/dev/null; then
+            grep -Fx 'git+https://github.com/Liangebra/dsh-esc-enter.git' repo.txt
+          elif [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::warning::No NPM_TOKEN or existing package for trusted publishing"
+            exit 0
+          fi
+          npm publish --access public
+          npm view "$name@$version" version
